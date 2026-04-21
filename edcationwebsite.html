@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn</title>
+</head>
+<body style="margin:0; font-family: Arial;" id="body">
+<a href="login.html" style="color:white; margin-left:15px;">Login</a>
+
+    <!-- Header -->
+    <header style="background:#2c3e50; color:white; padding:15px;">
+        <h1>EduLearn</h1>
+        <nav>
+            <a href="#" style="color:white; margin-right:15px;">Home</a>
+            <a href="#" style="color:white; margin-right:15px;">Courses</a>
+            <a href="#" style="color:white; margin-right:15px;">About</a>
+            <a href="#" style="color:white;">Contact</a>
+        </nav>
+        <button onclick="toggleDarkMode()" style="margin-top:10px;">🌙 Toggle Dark Mode</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section style="background:#34495e; color:white; padding:60px; text-align:center;">
+        <h2>Learn Anytime, Anywhere</h2>
+        <p>Upgrade your skills with online courses</p>
+        <button onclick="exploreCourses()" style="padding:10px 20px; background:#e67e22; color:white; border:none;">
+            Explore Courses
+        </button>
+    </section>
+
+    <!-- Search -->
+    <div style="text-align:center; margin:20px;">
+        <input type="text" id="search" placeholder="Search courses..." onkeyup="searchCourses()" style="padding:10px; width:200px;">
+    </div>
+
+    <!-- Courses Section -->
+    <section style="padding:40px; text-align:center;">
+        <h2>Popular Courses</h2>
+
+        <div id="courseList" style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+
+            <div class="course" onclick="openLesson('web')" style="background:#f4f4f4; padding:20px; width:200px; cursor:pointer;">
+    <h3>Web Development</h3>
+    <p>HTML, CSS, JavaScript</p>
+</div>
+
+<div class="course" onclick="openLesson('python')" style="background:#f4f4f4; padding:20px; width:200px; cursor:pointer;">
+    <h3>Python Programming</h3>
+    <p>Learn Python</p>
+</div>
+
+<div class="course" onclick="openLesson('data')" style="background:#f4f4f4; padding:20px; width:200px; cursor:pointer;">
+    <h3>Data Science</h3>
+    <p>Machine Learning basics</p>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="padding:40px; text-align:center;">
+        <h2>Contact Us</h2>
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Your Name" style="padding:10px;"><br><br>
+            <input type="email" id="email" placeholder="Your Email" style="padding:10px;"><br><br>
+            <button type="submit" style="padding:10px 20px;">Submit</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background:#2c3e50; color:white; text-align:center; padding:15px;">
+        <p>© 2026 EduLearn</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function exploreCourses() {
+            alert("Redirecting to courses section!");
+        }
+
+        function searchCourses() {
+            let input = document.getElementById("search").value.toLowerCase();
+            let courses = document.getElementsByClassName("course");
+
+            for (let i = 0; i < courses.length; i++) {
+                let text = courses[i].innerText.toLowerCase();
+                courses[i].style.display = text.includes(input) ? "block" : "none";
+            }
+        }
+
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            if (name === "" || email === "") {
+                alert("Please fill all fields!");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+
+        function toggleDarkMode() {
+            let body = document.getElementById("body");
+
+            if (body.style.backgroundColor === "black") {
+                body.style.backgroundColor = "white";
+                body.style.color = "black";
+            } else {
+                body.style.backgroundColor = "black";
+                body.style.color = "white";
+            }
+        }
+    </script>
+
+</body>
+</html>
